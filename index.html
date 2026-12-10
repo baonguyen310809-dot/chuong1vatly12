@@ -1,35 +1,1398 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ôn Tập Vật Lí 12 - Chương 1: Vật Lí Nhiệt</title>
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- KaTeX for Math Rendering -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
-          onload="renderMathInElement(document.body);"></script>
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            primary: { 50: '#f0f9ff', 100: '#e0f2fe', 500: '#0284c7', 600: '#0284c7', 700: '#0369a1' }
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    .tab-btn.active { border-bottom: 3px solid #0284c7; color: #0284c7; font-weight: bold; }
-    .dark .tab-btn.active { border-bottom: 3px solid #38bdf8; color: #38bdf8; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vật Lý 12 - Chương 1: Vật Lý Nhiệt (GDPT 2018)</title>
     
-    /* Mindmap CSS Tree layout */
-    .tree ul { padding-top: 20px; position: relative; transition: all 0.5s; display: flex; justify-content: center; }
-    .tree li { float: left; text-align
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- KaTeX for Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        thermo: {
+                            blue: '#0284c7',
+                            darkBlue: '#0369a1',
+                            orange: '#ea580c',
+                            lightOrange: '#ffedd5',
+                            slate: '#0f172a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Mindmap Interactive Styles */
+        .mindmap-node {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .mindmap-node:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .mindmap-connector {
+            position: relative;
+        }
+        
+        /* Formula Card Hover */
+        .formula-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .formula-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -5px rgba(2, 132, 199, 0.15);
+        }
+
+        /* Tab Transition */
+        .tab-content {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-600 to-orange-500 flex items-center justify-center text-white shadow-md">
+                        <i class="fa-solid fa-fire-flame-curved text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-900 leading-tight">Vật Lý 12 <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 ml-1">GDPT 2018</span></h1>
+                        <p class="text-xs text-slate-500 font-medium">Chương 1: Vật Lý Nhiệt</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-1 bg-slate-100 p-1 rounded-xl">
+                    <button onclick="switchSection('concepts')" id="nav-concepts" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-sky-700 shadow-sm">
+                        <i class="fa-solid fa-atom mr-1.5"></i>Khái niệm & Mô phỏng
+                    </button>
+                    <button onclick="switchSection('formulas')" id="nav-formulas" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                        <i class="fa-solid fa-square-root-variable mr-1.5"></i>Công thức trọng tâm
+                    </button>
+                    <button onclick="switchSection('mindmaps')" id="nav-mindmaps" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                        <i class="fa-solid fa-diagram-project mr-1.5"></i>Sơ đồ tư duy
+                    </button>
+                    <button onclick="switchSection('exercises')" id="nav-exercises" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                        <i class="fa-solid fa-pen-to-square mr-1.5"></i>Bài tập & Luyện đề
+                    </button>
+                </nav>
+
+                <!-- Info Badge -->
+                <div class="hidden lg:flex items-center text-xs text-slate-500 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-lg">
+                    <i class="fa-solid fa-circle-info text-amber-500 mr-1.5"></i>
+                    <span>Bám sát SGK Kết nối tri thức & Chân trời sáng tạo</span>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Bar -->
+            <div class="flex md:hidden overflow-x-auto py-2 space-x-2 border-t border-slate-100 no-scrollbar">
+                <button onclick="switchSection('concepts')" id="m-nav-concepts" class="m-nav-btn flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white">
+                    1. Khái niệm & Mô phỏng
+                </button>
+                <button onclick="switchSection('formulas')" id="m-nav-formulas" class="m-nav-btn flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">
+                    2. Công thức
+                </button>
+                <button onclick="switchSection('mindmaps')" id="m-nav-mindmaps" class="m-nav-btn flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">
+                    3. Sơ đồ tư duy
+                </button>
+                <button onclick="switchSection('exercises')" id="m-nav-exercises" class="m-nav-btn flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">
+                    4. Bài tập
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <div class="bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-medium mb-3">
+                        <span>Chương trình GDPT 2018</span>
+                        <span>•</span>
+                        <span>Chuyên đề Nhiệt Học</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight mb-2">
+                        Chương 1: <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-orange-400">Vật Lý Nhiệt</span>
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Khám phá cấu trúc vi mô của vật chất, quá trình chuyển thể, nội năng, định luật I nhiệt động lực học và các đại lượng đặc trưng nhiệt thông qua mô phỏng trực quan và sơ đồ tư duy tương tác.
+                    </p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-xs text-slate-200 max-w-sm">
+                    <p class="font-semibold text-orange-300 mb-1"><i class="fa-solid fa-lightbulb mr-1"></i> Lưu ý chương trình học:</p>
+                    <p>Theo chương trình <strong>GDPT 2018</strong>, Chương 1 Vật lý 12 là <strong>Vật lý nhiệt</strong> (thay cho Chương 1 <em>Dao động cơ</em> của chương trình 2006 cũ, vốn được chuyển xuống Vật lý 11).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 1: KHÁI NIỆM CƠ BẢN & MÔ PHỎNG TRỰC QUAN                      -->
+        <!-- ===================================================================== -->
+        <section id="section-concepts" class="tab-content space-y-8">
+            
+            <!-- Interactive Simulation Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-sky-50/70 to-orange-50/50">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Phòng thí nghiệm ảo</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-0.5">Mô phỏng Chuyển động Phân tử & Quá trình Chuyển thể</h3>
+                        <p class="text-sm text-slate-600">Điều chỉnh nhiệt độ hoặc chọn thể của chất để quan sát mật độ, lực liên kết và tốc độ chuyển động nhiệt.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setMatterState('solid')" id="btn-solid" class="state-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow-sm transition-all">
+                            <i class="fa-solid fa-cubes mr-1"></i> Thể Rắn
+                        </button>
+                        <button onclick="setMatterState('liquid')" id="btn-liquid" class="state-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                            <i class="fa-solid fa-water mr-1"></i> Thể Lỏng
+                        </button>
+                        <button onclick="setMatterState('gas')" id="btn-gas" class="state-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                            <i class="fa-solid fa-wind mr-1"></i> Thể Khí
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3">
+                    <!-- Canvas Area -->
+                    <div class="lg:col-span-2 p-4 sm:p-6 flex flex-col items-center justify-center bg-slate-950 relative">
+                        <div class="w-full flex justify-between items-center text-xs text-slate-400 mb-2 px-1">
+                            <span>Buồng quan sát vi mô (H₂O)</span>
+                            <span id="sim-phase-badge" class="px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-semibold border border-sky-500/30">
+                                Thể Rắn (Nước đá)
+                            </span>
+                        </div>
+                        <div class="w-full h-72 sm:h-80 rounded-xl overflow-hidden border border-slate-800 bg-slate-900 relative">
+                            <canvas id="particleCanvas" class="w-full h-full block"></canvas>
+                            <!-- Heat Flame Indicator at bottom -->
+                            <div id="heat-glow" class="absolute bottom-0 left-0 right-0 h-3 bg-gradient-to-t from-orange-500/40 to-transparent transition-opacity duration-300 opacity-20"></div>
+                        </div>
+                        
+                        <!-- Temperature Slider Control -->
+                        <div class="w-full mt-4 bg-slate-900/90 border border-slate-800 rounded-xl p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="tempSlider" class="text-xs font-semibold text-slate-300 flex items-center">
+                                    <i class="fa-solid fa-temperature-three-quarters text-orange-400 mr-2 text-base"></i>
+                                    Điều chỉnh nhiệt độ cung cấp:
+                                </label>
+                                <div class="text-right">
+                                    <span id="tempDisplayC" class="text-sm font-bold text-orange-400">-20 °C</span>
+                                    <span class="text-slate-500 mx-1">|</span>
+                                    <span id="tempDisplayK" class="text-sm font-bold text-sky-400">253 K</span>
+                                </div>
+                            </div>
+                            <input type="range" id="tempSlider" min="-50" max="150" value="-20" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-orange-500">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1.5 font-medium">
+                                <span>-50°C (Rắn)</span>
+                                <span class="text-sky-400">0°C (Nóng chảy)</span>
+                                <span class="text-orange-400">100°C (Sôi / Hóa hơi)</span>
+                                <span>150°C (Khí)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Real-time Physical Properties Panel -->
+                    <div class="p-5 sm:p-6 bg-white flex flex-col justify-between space-y-4">
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center">
+                                <i class="fa-solid fa-microscope text-sky-600 mr-2"></i>Đặc điểm cấu trúc vi mô
+                            </h4>
+                            <div id="sim-description" class="space-y-3 text-sm text-slate-700">
+                                <div class="p-3 rounded-xl bg-sky-50 border border-sky-100">
+                                    <p class="font-semibold text-sky-900 mb-1">1. Khoảng cách & Sắp xếp:</p>
+                                    <p id="desc-structure" class="text-xs leading-relaxed text-slate-700">Các phân tử nằm rất gần nhau và sắp xếp có trật tự tạo thành mạng tinh thể vững chắc.</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-amber-50 border border-amber-100">
+                                    <p class="font-semibold text-amber-900 mb-1">2. Chuyển động nhiệt:</p>
+                                    <p id="desc-motion" class="text-xs leading-relaxed text-slate-700">Các phân tử chỉ dao động nhiệt xung quanh vị trí cân bằng cố định.</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+                                    <p class="font-semibold text-emerald-900 mb-1">3. Hình dạng & Thể tích:</p>
+                                    <p id="desc-shape" class="text-xs leading-relaxed text-slate-700">Có thể tích và hình dạng riêng xác định, rất khó nén.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phase Transition Process Visual Box -->
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <p class="text-xs font-bold text-slate-800 mb-2">Chu trình chuyển thể:</p>
+                            <div class="flex items-center justify-between text-xs font-semibold text-center">
+                                <div class="px-2 py-1.5 rounded-lg bg-sky-100 text-sky-800 w-1/3">RẮN</div>
+                                <div class="px-1 text-orange-600 flex flex-col items-center">
+                                    <span class="text-[10px]">Nóng chảy →</span>
+                                    <span class="text-[10px] text-sky-600">← Đông đặc</span>
+                                </div>
+                                <div class="px-2 py-1.5 rounded-lg bg-teal-100 text-teal-800 w-1/3">LỎNG</div>
+                                <div class="px-1 text-orange-600 flex flex-col items-center">
+                                    <span class="text-[10px]">Hóa hơi →</span>
+                                    <span class="text-[10px] text-sky-600">← Ngưng tụ</span>
+                                </div>
+                                <div class="px-2 py-1.5 rounded-lg bg-orange-100 text-orange-800 w-1/3">KHÍ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Core Lessons Summary Cards -->
+            <div>
+                <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center">
+                    <span class="w-8 h-8 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center mr-2.5 text-sm">
+                        <i class="fa-solid fa-book-open"></i>
+                    </span>
+                    Tóm tắt kiến thức cốt lõi từng bài học
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Bài 1 -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-sky-300 transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold">Bài 1</span>
+                            <span class="text-xs text-slate-400 font-medium">Mô hình động học phân tử</span>
+                        </div>
+                        <h4 class="text-base font-bold text-slate-900 mb-2">Cấu trúc của chất & Sự chuyển thể</h4>
+                        <ul class="space-y-2 text-sm text-slate-600 list-disc pl-4">
+                            <li><strong>Thuyết động học phân tử:</strong> Vật chất cấu tạo từ các hạt riêng biệt (phân tử/nguyên tử) chuyển động hỗn loạn không ngừng. Nhiệt độ càng cao, chuyển động càng nhanh.</li>
+                            <li><strong>Sự nóng chảy:</strong> Chuyển từ rắn sang lỏng. Chất rắn kết tinh nóng chảy ở nhiệt độ xác định (ví dụ: nước đá ở $0^\circ\text{C}$). Trong suốt quá trình nóng chảy, nhiệt độ của vật <em>không đổi</em> dù vẫn nhận nhiệt.</li>
+                            <li><strong>Sự hóa hơi:</strong> Gồm <strong>bay hơi</strong> (xảy ra ở mặt thoáng, mọi nhiệt độ) và <strong>sôi</strong> (xảy ra cả trong lòng và mặt thoáng chất lỏng ở nhiệt độ sôi xác định).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bài 2 -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-orange-300 transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-800 text-xs font-bold">Bài 2</span>
+                            <span class="text-xs text-slate-400 font-medium">Nhiệt động lực học</span>
+                        </div>
+                        <h4 class="text-base font-bold text-slate-900 mb-2">Nội năng & Định luật I Nhiệt động lực học</h4>
+                        <ul class="space-y-2 text-sm text-slate-600 list-disc pl-4">
+                            <li><strong>Nội năng ($U$):</strong> Tổng động năng (do chuyển động nhiệt) và thế năng tương tác (do lực tương tác) của các phân tử cấu tạo nên vật. Phụ thuộc vào <strong>nhiệt độ $T$</strong> và <strong>thể tích $V$</strong>.</li>
+                            <li><strong>Hai cách làm biến đổi nội năng:</strong> Thực hiện công (có sự chuyển hóa cơ năng thành nội năng) và Truyền nhiệt (không có sự chuyển hóa năng lượng).</li>
+                            <li><strong>Nhiệt lượng ($Q$):</strong> Số đo độ biến thiên nội năng trong quá trình truyền nhiệt.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bài 3 -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-sky-300 transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold">Bài 3</span>
+                            <span class="text-xs text-slate-400 font-medium">Đo lường nhiệt</span>
+                        </div>
+                        <h4 class="text-base font-bold text-slate-900 mb-2">Nhiệt độ & Thang nhiệt độ</h4>
+                        <ul class="space-y-2 text-sm text-slate-600 list-disc pl-4">
+                            <li><strong>Cân bằng nhiệt:</strong> Nhiệt tự truyền từ vật có nhiệt độ cao hơn sang vật có nhiệt độ thấp hơn cho đến khi nhiệt độ hai vật bằng nhau.</li>
+                            <li><strong>Thang nhiệt độ Celsius ($^\circ\text{C}$):</strong> Mốc $0^\circ\text{C}$ là nhiệt độ đóng băng của nước tinh khiết, $100^\circ\text{C}$ là nhiệt độ sôi của nước ở áp suất chuẩn $1\text{ atm}$.</li>
+                            <li><strong>Thang nhiệt độ Kelvin ($\text{K}$):</strong> Thang nhiệt độ tuyệt đối. Mốc $0\text{ K}$ ($-273,15^\circ\text{C}$) gọi là <em>độ không tuyệt đối</em> (tại đó động năng chuyển động nhiệt của các phân tử bằng không).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bài 4 -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:border-orange-300 transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Bài 4</span>
+                            <span class="text-xs text-slate-400 font-medium">Hằng số nhiệt đặc trưng</span>
+                        </div>
+                        <h4 class="text-base font-bold text-slate-900 mb-2">Nhiệt dung riêng, Nhiệt nóng chảy & Hóa hơi riêng</h4>
+                        <ul class="space-y-2 text-sm text-slate-600 list-disc pl-4">
+                            <li><strong>Nhiệt dung riêng ($c$):</strong> Nhiệt lượng cần truyền cho $1\text{ kg}$ chất đó để làm cho nhiệt độ của nó tăng thêm $1^\circ\text{C}$ (hoặc $1\text{ K}$).</li>
+                            <li><strong>Nhiệt nóng chảy riêng ($\lambda$):</strong> Nhiệt lượng cần để làm cho $1\text{ kg}$ chất rắn nóng chảy hoàn toàn ở nhiệt độ nóng chảy.</li>
+                            <li><strong>Nhiệt hóa hơi riêng ($L$):</strong> Nhiệt lượng cần để làm cho $1\text{ kg}$ chất lỏng hóa hơi hoàn toàn ở nhiệt độ xác định.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Heat Transfer & Phase Graph Demo -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+                <div class="flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-full md:w-1/2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Biểu đồ trực quan</span>
+                        <h4 class="text-lg font-bold text-slate-900 mt-1 mb-2">Đồ thị quá trình đun nóng nước đá từ $-20^\circ\text{C}$ lên $120^\circ\text{C}$</h4>
+                        <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                            Quan sát các đoạn nằm ngang trên đồ thị: Tại nhiệt độ nóng chảy ($0^\circ\text{C}$) và nhiệt độ sôi ($100^\circ\text{C}$), nhiệt lượng cung cấp dùng để <strong>phá vỡ liên kết phân tử</strong> làm tăng thế năng tương tác, nên <strong>nhiệt độ không tăng</strong>.
+                        </p>
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div class="p-2.5 rounded-lg bg-sky-50 border border-sky-100">
+                                <span class="font-bold text-sky-800 block">Đoạn AB & CD & EF:</span>
+                                <span class="text-slate-600">Nhiệt độ tăng $\Rightarrow Q = m \cdot c \cdot \Delta T$</span>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-orange-50 border border-orange-100">
+                                <span class="font-bold text-orange-800 block">Đoạn BC & DE:</span>
+                                <span class="text-slate-600">Chuyển thể ($T = \text{hằng số}$) $\Rightarrow Q = \lambda m$ hoặc $Q = Lm$</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 bg-slate-50 rounded-xl p-4 border border-slate-200">
+                        <svg viewBox="0 0 420 230" class="w-full h-auto">
+                            <!-- Axes -->
+                            <line x1="45" y1="195" x2="400" y2="195" stroke="#64748b" stroke-width="2" />
+                            <line x1="45" y1="195" x2="45" y2="15" stroke="#64748b" stroke-width="2" />
+                            <!-- Axis Arrows -->
+                            <polygon points="400,195 393,191 393,199" fill="#64748b" />
+                            <polygon points="45,15 41,22 49,22" fill="#64748b" />
+                            
+                            <!-- Labels -->
+                            <text x="360" y="215" font-size="11" font-weight="bold" fill="#334155">Thời gian t</text>
+                            <text x="10" y="22" font-size="11" font-weight="bold" fill="#334155">T (°C)</text>
+                            
+                            <!-- Dashed Reference Lines -->
+                            <line x1="45" y1="150" x2="170" y2="150" stroke="#94a3b8" stroke-dasharray="4" stroke-width="1" />
+                            <text x="20" y="154" font-size="11" font-weight="bold" fill="#0284c7">0°C</text>
+                            
+                            <line x1="45" y1="60" x2="340" y2="60" stroke="#94a3b8" stroke-dasharray="4" stroke-width="1" />
+                            <text x="12" y="64" font-size="11" font-weight="bold" fill="#ea580c">100°C</text>
+
+                            <!-- Graph Path -->
+                            <!-- A(-20C) to B(0C) -->
+                            <line x1="55" y1="180" x2="95" y2="150" stroke="#0284c7" stroke-width="3" />
+                            <!-- B to C (Melting at 0C) -->
+                            <line x1="95" y1="150" x2="165" y2="150" stroke="#0ea5e9" stroke-width="3.5" />
+                            <!-- C to D (Liquid heating 0 to 100C) -->
+                            <line x1="165" y1="150" x2="235" y2="60" stroke="#10b981" stroke-width="3" />
+                            <!-- D to E (Boiling at 100C) -->
+                            <line x1="235" y1="60" x2="345" y2="60" stroke="#ea580c" stroke-width="3.5" />
+                            <!-- E to F (Gas heating >100C) -->
+                            <line x1="345" y1="60" x2="380" y2="25" stroke="#ef4444" stroke-width="3" />
+
+                            <!-- Points -->
+                            <circle cx="55" cy="180" r="4" fill="#0284c7" /><text x="50" y="172" font-size="10" font-weight="bold">A</text>
+                            <circle cx="95" cy="150" r="4" fill="#0284c7" /><text x="88" y="142" font-size="10" font-weight="bold">B</text>
+                            <circle cx="165" cy="150" r="4" fill="#10b981" /><text x="163" y="142" font-size="10" font-weight="bold">C</text>
+                            <circle cx="235" cy="60" r="4" fill="#ea580c" /><text x="225" y="52" font-size="10" font-weight="bold">D</text>
+                            <circle cx="345" cy="60" r="4" fill="#ef4444" /><text x="342" y="52" font-size="10" font-weight="bold">E</text>
+                            <circle cx="380" cy="25" r="4" fill="#ef4444" /><text x="383" y="25" font-size="10" font-weight="bold">F</text>
+
+                            <!-- Annotations -->
+                            <text x="102" y="166" font-size="10" fill="#0369a1" font-weight="600">Nóng chảy</text>
+                            <text x="265" y="52" font-size="10" fill="#c2410c" font-weight="600">Sôi (Hóa hơi)</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 2: CÁC CÔNG THỨC TRỌNG TÂM                                    -->
+        <!-- ===================================================================== -->
+        <section id="section-formulas" class="tab-content hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Hệ thống công thức chuẩn</span>
+                        <h3 class="text-xl font-bold text-slate-900">Bảng Công Thức Trọng Tâm Chương 1: Vật Lý Nhiệt</h3>
+                        <p class="text-sm text-slate-600">Ghi nhớ ký hiệu đại lượng, quy ước dấu và đơn vị chuẩn SI để giải nhanh bài tập.</p>
+                    </div>
+                    <div class="flex items-center space-x-2 text-xs bg-sky-50 text-sky-800 px-3 py-2 rounded-xl border border-sky-200 font-medium">
+                        <i class="fa-solid fa-check-circle text-sky-600"></i>
+                        <span>Đơn vị chuẩn hệ SI</span>
+                    </div>
+                </div>
+
+                <!-- Formula Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Formula 1: Định luật I Nhiệt động lực học -->
+                    <div class="formula-card bg-gradient-to-br from-white to-orange-50/40 rounded-2xl p-5 border border-orange-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-md bg-orange-100 text-orange-800 text-xs font-bold">Định luật I NĐLH</span>
+                                <i class="fa-solid fa-fire text-orange-500"></i>
+                            </div>
+                            <div class="bg-white py-4 px-3 rounded-xl border border-orange-100 text-center my-3 shadow-inner">
+                                <span class="text-2xl font-bold text-slate-900">$$\Delta U = A + Q$$</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                                Độ biến thiên nội năng của hệ bằng tổng công và nhiệt lượng mà hệ nhận được.
+                            </p>
+                        </div>
+                        <div class="bg-white/80 rounded-xl p-3 border border-slate-100 text-xs space-y-1.5">
+                            <p class="font-bold text-slate-800 mb-1">Quy ước dấu (Cực kỳ quan trọng):</p>
+                            <p><span class="text-emerald-600 font-bold">$Q > 0$:</span> Hệ nhận nhiệt lượng | <span class="text-rose-600 font-bold">$Q < 0$:</span> Hệ truyền nhiệt lượng</p>
+                            <p><span class="text-emerald-600 font-bold">$A > 0$:</span> Hệ nhận công (nén) | <span class="text-rose-600 font-bold">$A < 0$:</span> Hệ thực hiện công (giãn)</p>
+                            <p class="text-slate-500 pt-1 border-t border-slate-100">Đơn vị $\Delta U, A, Q$: <strong>Jun ($\text{J}$)</strong></p>
+                        </div>
+                    </div>
+
+                    <!-- Formula 2: Thang nhiệt độ -->
+                    <div class="formula-card bg-gradient-to-br from-white to-sky-50/40 rounded-2xl p-5 border border-sky-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-md bg-sky-100 text-sky-800 text-xs font-bold">Chuyển đổi nhiệt độ</span>
+                                <i class="fa-solid fa-temperature-half text-sky-500"></i>
+                            </div>
+                            <div class="bg-white py-4 px-3 rounded-xl border border-sky-100 text-center my-3 shadow-inner">
+                                <span class="text-xl font-bold text-slate-900">$$T(\text{K}) = t(^\circ\text{C}) + 273$$</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                                Công thức chính xác: $T(\text{K}) = t(^\circ\text{C}) + 273,15$. Trong tính toán phổ thông thường lấy $273$.
+                            </p>
+                        </div>
+                        <div class="bg-white/80 rounded-xl p-3 border border-slate-100 text-xs space-y-1.5">
+                            <p><strong class="text-sky-700">$T$:</strong> Nhiệt độ tuyệt đối, đơn vị <strong>Kelvin ($\text{K}$)</strong></p>
+                            <p><strong class="text-orange-600">$t$:</strong> Nhiệt độ Celsius, đơn vị <strong>độ C ($^\circ\text{C}$)</strong></p>
+                            <p class="text-indigo-700 font-semibold pt-1 border-t border-slate-100">Lưu ý: Độ biến thiên nhiệt độ $\Delta T(\text{K}) = \Delta t(^\circ\text{C})$</p>
+                        </div>
+                    </div>
+
+                    <!-- Formula 3: Nhiệt lượng thu vào / tỏa ra -->
+                    <div class="formula-card bg-gradient-to-br from-white to-emerald-50/40 rounded-2xl p-5 border border-emerald-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">Nhiệt dung riêng</span>
+                                <i class="fa-solid fa-temperature-arrow-up text-emerald-500"></i>
+                            </div>
+                            <div class="bg-white py-4 px-3 rounded-xl border border-emerald-100 text-center my-3 shadow-inner">
+                                <span class="text-2xl font-bold text-slate-900">$$Q = m \cdot c \cdot \Delta T$$</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                                Nhiệt lượng vật thu vào hoặc tỏa ra khi thay đổi nhiệt độ (không chuyển thể).
+                            </p>
+                        </div>
+                        <div class="bg-white/80 rounded-xl p-3 border border-slate-100 text-xs space-y-1.5">
+                            <p><strong>$m$:</strong> Khối lượng vật ($\text{kg}$)</p>
+                            <p><strong>$c$:</strong> Nhiệt dung riêng ($\text{J/kg.K}$ hoặc $\text{J/kg.}^\circ\text{C}$)</p>
+                            <p><strong>$\Delta T = T_2 - T_1$:</strong> Độ biến thiên nhiệt độ ($\text{K}$ hoặc $^\circ\text{C}$)</p>
+                        </div>
+                    </div>
+
+                    <!-- Formula 4: Nhiệt nóng chảy riêng -->
+                    <div class="formula-card bg-gradient-to-br from-white to-cyan-50/40 rounded-2xl p-5 border border-cyan-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-md bg-cyan-100 text-cyan-800 text-xs font-bold">Nhiệt nóng chảy riêng</span>
+                                <i class="fa-solid fa-icicles text-cyan-600"></i>
+                            </div>
+                            <div class="bg-white py-4 px-3 rounded-xl border border-cyan-100 text-center my-3 shadow-inner">
+                                <span class="text-2xl font-bold text-slate-900">$$Q = \lambda \cdot m$$</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                                Nhiệt lượng cần cung cấp để làm nóng chảy hoàn toàn khối chất rắn ở nhiệt độ nóng chảy.
+                            </p>
+                        </div>
+                        <div class="bg-white/80 rounded-xl p-3 border border-slate-100 text-xs space-y-1.5">
+                            <p><strong>$\lambda$ (lambda):</strong> Nhiệt nóng chảy riêng ($\text{J/kg}$)</p>
+                            <p><strong>$m$:</strong> Khối lượng chất rắn bị nóng chảy ($\text{kg}$)</p>
+                            <p class="text-slate-500 pt-1 border-t border-slate-100">Ví dụ nước đá: $\lambda \approx 3,34 \times 10^5\text{ J/kg}$</p>
+                        </div>
+                    </div>
+
+                    <!-- Formula 5: Nhiệt hóa hơi riêng -->
+                    <div class="formula-card bg-gradient-to-br from-white to-amber-50/40 rounded-2xl p-5 border border-amber-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-xs font-bold">Nhiệt hóa hơi riêng</span>
+                                <i class="fa-solid fa-cloud-arrow-up text-amber-600"></i>
+                            </div>
+                            <div class="bg-white py-4 px-3 rounded-xl border border-amber-100 text-center my-3 shadow-inner">
+                                <span class="text-2xl font-bold text-slate-900">$$Q = L \cdot m$$</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                                Nhiệt lượng cần cung cấp để làm hóa hơi hoàn toàn khối chất lỏng ở nhiệt độ sôi.
+                            </p>
+                        </div>
+                        <div class="bg-white/80 rounded-xl p-3 border border-slate-100 text-xs space-y-1.5">
+                            <p><strong>$L$:</strong> Nhiệt hóa hơi riêng ($\text{J/kg}$)</p>
+                            <p><strong>$m$:</strong> Khối lượng chất lỏng hóa hơi ($\text{kg}$)</p>
+                            <p class="text-slate-500 pt-1 border-t border-slate-100">Ví dụ nước ở $100^\circ\text{C}$: $L \approx 2,26 \times 10^6\text{ J/kg}$</p>
+                        </div>
+                    </div>
+
+                    <!-- Formula 6: Phương trình cân bằng nhiệt & Hiệu suất -->
+                    <div class="formula-card bg-gradient-to-br from-white to-purple-50/40 rounded-2xl p-5 border border-purple-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-md bg-purple-100 text-purple-800 text-xs font-bold">Cân bằng nhiệt & Hiệu suất</span>
+                                <i class="fa-solid fa-scale-balanced text-purple-600"></i>
+                            </div>
+                            <div class="bg-white py-3 px-3 rounded-xl border border-purple-100 text-center my-3 shadow-inner space-y-1">
+                                <div class="text-lg font-bold text-slate-900">$$\sum Q_{\text{tỏa}} = \sum Q_{\text{thu}}$$</div>
+                                <div class="text-base font-bold text-purple-700">$$H = \frac{Q_{\text{có ích}}}{Q_{\text{toàn phần}}} \cdot 100\%$$</div>
+                            </div>
+                            <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                                Áp dụng cho hệ cô lập nhiệt và các bài toán đun nước bằng bếp điện/nhiên liệu.
+                            </p>
+                        </div>
+                        <div class="bg-white/80 rounded-xl p-3 border border-slate-100 text-xs space-y-1.5">
+                            <p><strong>$Q_{\text{tỏa}}$:</strong> Tổng độ lớn nhiệt lượng các vật nóng tỏa ra</p>
+                            <p><strong>$Q_{\text{thu}}$:</strong> Tổng nhiệt lượng các vật lạnh thu vào</p>
+                            <p><strong>$Q_{\text{tp}} = \mathcal{P} \cdot t$</strong> (nếu dùng nguồn điện công suất $\mathcal{P}$)</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 3: SƠ ĐỒ TƯ DUY (MINDMAP) TƯƠNG TÁC TỪNG BÀI                  -->
+        <!-- ===================================================================== -->
+        <section id="section-mindmaps" class="tab-content hidden space-y-6">
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Hệ thống hóa kiến thức</span>
+                        <h3 class="text-xl font-bold text-slate-900">Sơ Đồ Tư Duy Tương Tác Theo Từng Bài</h3>
+                        <p class="text-sm text-slate-600">Chọn bài học bên dưới và bấm vào từng nhánh để xem giải thích chi tiết.</p>
+                    </div>
+                    
+                    <!-- Lesson Selector Buttons -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="renderMindmap(1)" id="mm-btn-1" class="mm-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow-sm transition-all">
+                            Bài 1: Cấu trúc chất
+                        </button>
+                        <button onclick="renderMindmap(2)" id="mm-btn-2" class="mm-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                            Bài 2: Nội năng & ĐL I
+                        </button>
+                        <button onclick="renderMindmap(3)" id="mm-btn-3" class="mm-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                            Bài 3: Nhiệt độ
+                        </button>
+                        <button onclick="renderMindmap(4)" id="mm-btn-4" class="mm-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                            Bài 4: Đại lượng nhiệt
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Mindmap Canvas Container -->
+                <div id="mindmap-container" class="bg-slate-50 rounded-2xl p-4 sm:p-8 border border-slate-200 min-h-[420px] flex flex-col justify-center">
+                    <!-- Dynamic Mindmap Content injected via JS -->
+                </div>
+
+                <!-- Selected Node Detail Box -->
+                <div id="mindmap-detail-box" class="mt-4 p-4 rounded-xl bg-sky-50 border border-sky-200 flex items-start space-x-3 transition-all">
+                    <div class="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+                    <div>
+                        <h5 id="mm-detail-title" class="text-sm font-bold text-sky-950">Hướng dẫn tương tác sơ đồ tư duy</h5>
+                        <p id="mm-detail-text" class="text-xs sm:text-sm text-sky-800 mt-1">Bấm vào bất kỳ nhánh kiến thức nào trên sơ đồ phía trên để hiển thị ghi chú chuyên sâu và mẹo ghi nhớ tại đây!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 4: BÀI TẬP SƠ LƯỢC (TRẮC NGHIỆM & TỰ LUẬN MẪU)                -->
+        <!-- ===================================================================== -->
+        <section id="section-exercises" class="tab-content hidden space-y-8">
+            
+            <!-- Part A: Interactive Multiple Choice Quiz -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-5 sm:p-6 bg-gradient-to-r from-sky-600 to-sky-700 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-200">Luyện tập trắc nghiệm</span>
+                        <h3 class="text-xl font-bold mt-0.5">Kiểm Tra Nhanh Kiến Thức Chương 1</h3>
+                        <p class="text-xs sm:text-sm text-sky-100">Chọn đáp án đúng nhất cho 6 câu hỏi bên dưới và nhấn "Chấm điểm" để xem kết quả.</p>
+                    </div>
+                    <div class="flex items-center space-x-3 bg-white/15 backdrop-blur-sm px-4 py-2.5 rounded-xl border border-white/20">
+                        <span class="text-xs font-medium">Điểm số:</span>
+                        <span id="quiz-score" class="text-xl font-extrabold text-amber-300">-- / 6</span>
+                    </div>
+                </div>
+
+                <div id="quiz-container" class="p-5 sm:p-6 space-y-6">
+                    <!-- Quiz questions injected via JS -->
+                </div>
+
+                <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <button onclick="resetQuiz()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 transition-all">
+                        <i class="fa-solid fa-rotate-right mr-1.5"></i>Làm lại bài
+                    </button>
+                    <button onclick="gradeQuiz()" class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-orange-600 hover:bg-orange-700 shadow-md shadow-orange-600/20 transition-all">
+                        <i class="fa-solid fa-check-double mr-1.5"></i>Chấm điểm & Xem lời giải
+                    </button>
+                </div>
+            </div>
+
+            <!-- Part B: Worked Numerical Examples -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Tự luận & Tính toán</span>
+                    <h3 class="text-xl font-bold text-slate-900">Bài Tập Vận Dụng Mẫu Có Lời Giải Chi Tiết</h3>
+                    <p class="text-sm text-slate-600">Tự giải ra nháp trước khi bấm nút <strong>"Xem lời giải"</strong> để rèn luyện kỹ năng biến đổi công thức.</p>
+                </div>
+
+                <div class="space-y-5">
+                    <!-- Problem 1 -->
+                    <div class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-slate-50/50">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-orange-100 text-orange-800 text-xs font-bold mb-2">Bài 1: Định luật I Nhiệt động lực học</span>
+                                <p class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
+                                    Người ta truyền cho một khối khí trong xilanh một nhiệt lượng $150\text{ J}$. Khí nở ra thực hiện công $90\text{ J}$ đẩy pit-tông đi lên. Tính độ biến thiên nội năng của khối khí và cho biết nội năng của khí tăng hay giảm?
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <button onclick="toggleSolution('sol-1')" class="text-xs font-bold px-3.5 py-2 rounded-lg bg-sky-600 text-white hover:bg-sky-700 transition-all">
+                                <i class="fa-solid fa-eye mr-1.5"></i>Xem / Ẩn lời giải
+                            </button>
+                        </div>
+                        <div id="sol-1" class="hidden mt-4 p-4 rounded-xl bg-white border border-sky-200 text-sm text-slate-700 space-y-2">
+                            <p class="font-bold text-sky-800">Lời giải chi tiết:</p>
+                            <p>• Theo quy ước dấu của Định luật I Nhiệt động lực học:</p>
+                            <p class="pl-3">- Khí nhận nhiệt lượng nên: $Q = +150\text{ J}$</p>
+                            <p class="pl-3">- Khí nở ra thực hiện công nên: $A = -90\text{ J}$</p>
+                            <p>• Áp dụng công thức định luật I NĐLH: $$\Delta U = A + Q = -90 + 150 = +60\text{ J}$$</p>
+                            <p class="font-semibold text-emerald-700">Kết luận: Vì $\Delta U > 0$ nên nội năng của khối khí tăng thêm $60\text{ J}$.</p>
+                        </div>
+                    </div>
+
+                    <!-- Problem 2 -->
+                    <div class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-slate-50/50">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-sky-100 text-sky-800 text-xs font-bold mb-2">Bài 2: Nhiệt lượng & Quá trình chuyển thể</span>
+                                <p class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
+                                    Tính nhiệt lượng cần thiết để làm cho $2\text{ kg}$ nước đá ở $-10^\circ\text{C}$ nóng chảy hoàn toàn thành nước ở $0^\circ\text{C}$. Biết nhiệt dung riêng của nước đá là $c_{\text{đá}} = 2100\text{ J/kg.K}$ và nhiệt nóng chảy riêng của nước đá là $\lambda = 3,34 \times 10^5\text{ J/kg}$.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <button onclick="toggleSolution('sol-2')" class="text-xs font-bold px-3.5 py-2 rounded-lg bg-sky-600 text-white hover:bg-sky-700 transition-all">
+                                <i class="fa-solid fa-eye mr-1.5"></i>Xem / Ẩn lời giải
+                            </button>
+                        </div>
+                        <div id="sol-2" class="hidden mt-4 p-4 rounded-xl bg-white border border-sky-200 text-sm text-slate-700 space-y-2">
+                            <p class="font-bold text-sky-800">Lời giải chi tiết:</p>
+                            <p>Quá trình gồm 2 giai đoạn liên tiếp:</p>
+                            <p><strong>Giai đoạn 1:</strong> Nước đá tăng nhiệt độ từ $-10^\circ\text{C}$ lên đến nhiệt độ nóng chảy $0^\circ\text{C}$:</p>
+                            <p class="pl-3">$$Q_1 = m \cdot c_{\text{đá}} \cdot \Delta T = 2 \cdot 2100 \cdot [0 - (-10)] = 42\,000\text{ J}$$</p>
+                            <p><strong>Giai đoạn 2:</strong> Nước đá nóng chảy hoàn toàn ở $0^\circ\text{C}$:</p>
+                            <p class="pl-3">$$Q_2 = \lambda \cdot m = 3,34 \times 10^5 \cdot 2 = 668\,000\text{ J}$$</p>
+                            <p class="font-semibold text-emerald-700">Tổng nhiệt lượng cần cung cấp: $Q = Q_1 + Q_2 = 42\,000 + 668\,000 = 710\,000\text{ J} = 710\text{ kJ}$.</p>
+                        </div>
+                    </div>
+
+                    <!-- Problem 3 -->
+                    <div class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-slate-50/50">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">Bài 3: Phương trình cân bằng nhiệt</span>
+                                <p class="text-sm sm:text-base text-slate-800 font-medium leading-relaxed">
+                                    Thả một miếng đồng có khối lượng $0,5\text{ kg}$ được nung nóng ở $100^\circ\text{C}$ vào một nhiệt lượng kế chứa $1\text{ kg}$ nước ở $20^\circ\text{C}$. Bỏ qua sự trao đổi nhiệt với nhiệt lượng kế và môi trường. Tìm nhiệt độ khi có cân bằng nhiệt. Biết $c_{\text{đồng}} = 380\text{ J/kg.K}$ và $c_{\text{nước}} = 4200\text{ J/kg.K}$.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <button onclick="toggleSolution('sol-3')" class="text-xs font-bold px-3.5 py-2 rounded-lg bg-sky-600 text-white hover:bg-sky-700 transition-all">
+                                <i class="fa-solid fa-eye mr-1.5"></i>Xem / Ẩn lời giải
+                            </button>
+                        </div>
+                        <div id="sol-3" class="hidden mt-4 p-4 rounded-xl bg-white border border-sky-200 text-sm text-slate-700 space-y-2">
+                            <p class="font-bold text-sky-800">Lời giải chi tiết:</p>
+                            <p>Gọi $t$ ($^\circ\text{C}$) là nhiệt độ của hệ khi cân bằng nhiệt ($20 < t < 100$).</p>
+                            <p>• Nhiệt lượng miếng đồng tỏa ra: $Q_{\text{tỏa}} = m_1 c_1 (100 - t) = 0,5 \cdot 380 \cdot (100 - t) = 190(100 - t)$</p>
+                            <p>• Nhiệt lượng nước thu vào: $Q_{\text{thu}} = m_2 c_2 (t - 20) = 1 \cdot 4200 \cdot (t - 20) = 4200(t - 20)$</p>
+                            <p>• Áp dụng phương trình cân bằng nhiệt $Q_{\text{tỏa}} = Q_{\text{thu}}$:</p>
+                            <p class="pl-3">$$190(100 - t) = 4200(t - 20) \Leftrightarrow 19\,000 - 190t = 4200t - 84\,000$$</p>
+                            <p class="pl-3">$$\Leftrightarrow 4390t = 103\,000 \Rightarrow t \approx 23,46^\circ\text{C}$$</p>
+                            <p class="font-semibold text-emerald-700">Kết luận: Nhiệt độ cân bằng của hệ là khoảng $23,46^\circ\text{C}$.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs gap-3">
+            <p>© 2025 Học Liệu Số Vật Lý 12 • Chương 1: Vật Lý Nhiệt (Chương trình GDPT 2018)</p>
+            <p class="text-slate-500">Thiết kế trực quan phục vụ học tập và ôn thi THPT Quốc Gia</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC                                                      -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // 1. TAB NAVIGATION CONTROLLER
+        // ---------------------------------------------------------------------
+        function switchSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.tab-content').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            // Show target section
+            document.getElementById('section-' + sectionId).classList.remove('hidden');
+
+            // Update Desktop Nav Buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-sky-700', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+            const activeDesktopBtn = document.getElementById('nav-' + sectionId);
+            if (activeDesktopBtn) {
+                activeDesktopBtn.classList.add('bg-white', 'text-sky-700', 'shadow-sm');
+                activeDesktopBtn.classList.remove('text-slate-600');
+            }
+
+            // Update Mobile Nav Buttons
+            document.querySelectorAll('.m-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            const activeMobileBtn = document.getElementById('m-nav-' + sectionId);
+            if (activeMobileBtn) {
+                activeMobileBtn.classList.add('bg-sky-600', 'text-white');
+                activeMobileBtn.classList.remove('bg-slate-100', 'text-slate-700');
+            }
+
+            // Resize canvas if switching back to concepts
+            if (sectionId === 'concepts') {
+                resizeCanvas();
+            }
+            // Re-render math if needed
+            if (window.renderMathInElement) {
+                renderMathInElement(document.body);
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // 2. PARTICLE SIMULATION (SOLID - LIQUID - GAS)
+        // ---------------------------------------------------------------------
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        const tempSlider = document.getElementById('tempSlider');
+        const tempDisplayC = document.getElementById('tempDisplayC');
+        const tempDisplayK = document.getElementById('tempDisplayK');
+        const simPhaseBadge = document.getElementById('sim-phase-badge');
+        const heatGlow = document.getElementById('heat-glow');
+
+        let particles = [];
+        let currentTemp = -20; // Celsius
+        let currentState = 'solid'; // 'solid', 'liquid', 'gas'
+        let animationFrameId;
+
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            initParticles();
+        }
+
+        function initParticles() {
+            particles = [];
+            const cols = 10;
+            const rows = 6;
+            const spacingX = 28;
+            const spacingY = 28;
+            const startX = (canvas.width - (cols - 1) * spacingX) / 2;
+            const startY = canvas.height - (rows * spacingY) - 20;
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    const homeX = startX + c * spacingX;
+                    const homeY = startY + r * spacingY;
+                    particles.push({
+                        x: homeX,
+                        y: homeY,
+                        homeX: homeX,
+                        homeY: homeY,
+                        vx: (Math.random() - 0.5) * 2,
+                        vy: (Math.random() - 0.5) * 2,
+                        radius: 8,
+                        phaseOffset: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+        }
+
+        function updateSimulationUI(temp) {
+            currentTemp = parseInt(temp);
+            const kelvin = currentTemp + 273;
+            tempDisplayC.textContent = `${currentTemp} °C`;
+            tempDisplayK.textContent = `${kelvin} K`;
+
+            // Heat glow opacity based on temperature
+            const glowOpacity = Math.min(1, Math.max(0.1, (currentTemp + 50) / 200));
+            heatGlow.style.opacity = glowOpacity;
+
+            // Determine state
+            let newState = 'solid';
+            if (currentTemp < 0) {
+                newState = 'solid';
+            } else if (currentTemp >= 0 && currentTemp < 100) {
+                newState = 'liquid';
+            } else {
+                newState = 'gas';
+            }
+
+            currentState = newState;
+
+            // Update buttons & descriptions
+            document.querySelectorAll('.state-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-600', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            const activeBtn = document.getElementById('btn-' + currentState);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-sky-600', 'text-white', 'shadow-sm');
+                activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+            }
+
+            if (currentState === 'solid') {
+                simPhaseBadge.textContent = 'Thể Rắn (Nước đá < 0°C)';
+                simPhaseBadge.className = 'px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-semibold border border-sky-500/30';
+                document.getElementById('desc-structure').textContent = 'Các phân tử nằm rất gần nhau và sắp xếp có trật tự tạo thành mạng tinh thể vững chắc. Lực liên kết giữa các phân tử rất mạnh.';
+                document.getElementById('desc-motion').textContent = 'Các phân tử chỉ dao động nhiệt xung quanh vị trí cân bằng cố định. Nhiệt độ càng tăng, biên độ dao động càng lớn.';
+                document.getElementById('desc-shape').textContent = 'Có thể tích và hình dạng riêng xác định, rất khó nén.';
+            } else if (currentState === 'liquid') {
+                simPhaseBadge.textContent = 'Thể Lỏng (0°C ≤ t < 100°C)';
+                simPhaseBadge.className = 'px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 font-semibold border border-teal-500/30';
+                document.getElementById('desc-structure').textContent = 'Các phân tử ở gần nhau nhưng không còn trật tự cố định như thể rắn. Lực tương tác yếu hơn thể rắn nhưng mạnh hơn thể khí.';
+                document.getElementById('desc-motion').textContent = 'Các phân tử vừa dao động quanh vị trí cân bằng, vừa trượt lên nhau và di chuyển tự do trong lòng khối chất lỏng.';
+                document.getElementById('desc-shape').textContent = 'Có thể tích riêng xác định nhưng không có hình dạng riêng (có hình dạng của phần bình chứa nó).';
+            } else {
+                simPhaseBadge.textContent = 'Thể Khí / Hơi (t ≥ 100°C)';
+                simPhaseBadge.className = 'px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 font-semibold border border-orange-500/30';
+                document.getElementById('desc-structure').textContent = 'Khoảng cách giữa các phân tử rất lớn (gấp hàng chục lần kích thước phân tử). Lực tương tác giữa các phân tử rất yếu (coi như không đáng kể).';
+                document.getElementById('desc-motion').textContent = 'Các phân tử chuyển động hỗn loạn không ngừng về mọi phía với tốc độ rất lớn, va chạm vào nhau và va chạm vào thành bình.';
+                document.getElementById('desc-shape').textContent = 'Không có hình dạng và thể tích riêng (chiếm toàn bộ thể tích bình chứa), rất dễ nén.';
+            }
+        }
+
+        function setMatterState(state) {
+            if (state === 'solid') tempSlider.value = -20;
+            if (state === 'liquid') tempSlider.value = 40;
+            if (state === 'gas') tempSlider.value = 120;
+            updateSimulationUI(tempSlider.value);
+        }
+
+        tempSlider.addEventListener('input', (e) => {
+            updateSimulationUI(e.target.value);
+        });
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Speed factor proportional to Kelvin temperature
+            const kelvin = currentTemp + 273;
+            const speedScale = Math.max(0.2, kelvin / 280);
+
+            particles.forEach((p, idx) => {
+                if (currentState === 'solid') {
+                    // Vibrate around lattice home position
+                    const amp = 1.5 + ((currentTemp + 50) / 50) * 2.5;
+                    p.x += (p.homeX - p.x) * 0.15 + (Math.random() - 0.5) * amp;
+                    p.y += (p.homeY - p.y) * 0.15 + (Math.random() - 0.5) * amp;
+
+                    // Draw faint lattice bonds to neighbors
+                    ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+                    ctx.lineWidth = 1.5;
+                    particles.forEach((other, oIdx) => {
+                        if (oIdx > idx) {
+                            const dx = p.x - other.x;
+                            const dy = p.y - other.y;
+                            const dist = Math.sqrt(dx * dx + dy * dy);
+                            if (dist < 36) {
+                                ctx.beginPath();
+                                ctx.moveTo(p.x, p.y);
+                                ctx.lineTo(other.x, other.y);
+                                ctx.stroke();
+                            }
+                        }
+                    });
+                } else if (currentState === 'liquid') {
+                    // Stay in bottom 55% of container, move & slide past each other
+                    const liquidTop = canvas.height * 0.45;
+                    p.vx += (Math.random() - 0.5) * 0.6 * speedScale;
+                    p.vy += (Math.random() - 0.5) * 0.6 * speedScale + 0.08; // slight gravity
+
+                    // Dampen velocity
+                    p.vx *= 0.94;
+                    p.vy *= 0.94;
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    // Boundaries
+                    if (p.x < p.radius + 4) { p.x = p.radius + 4; p.vx *= -0.8; }
+                    if (p.x > canvas.width - p.radius - 4) { p.x = canvas.width - p.radius - 4; p.vx *= -0.8; }
+                    if (p.y > canvas.height - p.radius - 4) { p.y = canvas.height - p.radius - 4; p.vy *= -0.8; }
+                    if (p.y < liquidTop) { p.y = liquidTop; p.vy = Math.abs(p.vy) * 0.6; }
+
+                    // Simple particle repulsion so they don't fully overlap
+                    particles.forEach((other, oIdx) => {
+                        if (oIdx !== idx) {
+                            const dx = p.x - other.x;
+                            const dy = p.y - other.y;
+                            const dist = Math.sqrt(dx * dx + dy * dy);
+                            if (dist < p.radius * 2.1 && dist > 0) {
+                                const force = (p.radius * 2.1 - dist) * 0.08;
+                                p.x += (dx / dist) * force;
+                                p.y += (dy / dist) * force;
+                            }
+                        }
+                    });
+                } else {
+                    // Gas: rapid chaotic motion filling entire container
+                    const gasSpeed = 3.2 * speedScale;
+                    if (Math.hypot(p.vx, p.vy) < 1) {
+                        const angle = Math.random() * Math.PI * 2;
+                        p.vx = Math.cos(angle) * gasSpeed;
+                        p.vy = Math.sin(angle) * gasSpeed;
+                    }
+                    // Normalize speed smoothly
+                    const currentMag = Math.hypot(p.vx, p.vy);
+                    p.vx = (p.vx / currentMag) * gasSpeed;
+                    p.vy = (p.vy / currentMag) * gasSpeed;
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    // Elastic wall bounce
+                    if (p.x < p.radius + 4) { p.x = p.radius + 4; p.vx = Math.abs(p.vx); }
+                    if (p.x > canvas.width - p.radius - 4) { p.x = canvas.width - p.radius - 4; p.vx = -Math.abs(p.vx); }
+                    if (p.y < p.radius + 4) { p.y = p.radius + 4; p.vy = Math.abs(p.vy); }
+                    if (p.y > canvas.height - p.radius - 4) { p.y = canvas.height - p.radius - 4; p.vy = -Math.abs(p.vy); }
+                }
+
+                // Draw Particle with Radial Gradient
+                const grad = ctx.createRadialGradient(p.x - 2, p.y - 2, 1, p.x, p.y, p.radius);
+                if (currentState === 'solid') {
+                    grad.addColorStop(0, '#bae6fd');
+                    grad.addColorStop(1, '#0284c7');
+                } else if (currentState === 'liquid') {
+                    grad.addColorStop(0, '#99f6e4');
+                    grad.addColorStop(1, '#0d9488');
+                } else {
+                    grad.addColorStop(0, '#fed7aa');
+                    grad.addColorStop(1, '#ea580c');
+                }
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = grad;
+                ctx.fill();
+            });
+
+            animationFrameId = requestAnimationFrame(animateParticles);
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. INTERACTIVE MINDMAPS DATA & RENDERER
+        // ---------------------------------------------------------------------
+        const mindmapData = {
+            1: {
+                center: "BÀI 1: CẤU TRÚC CHẤT & SỰ CHUYỂN THỂ",
+                color: "sky",
+                branches: [
+                    {
+                        title: "Mô hình động học phân tử",
+                        icon: "fa-atom",
+                        items: [
+                            { label: "Cấu tạo gián đoạn", detail: "Các chất được cấu tạo từ các hạt riêng biệt gọi là phân tử (hoặc nguyên tử), giữa chúng có khoảng cách." },
+                            { label: "Chuyển động nhiệt", detail: "Các phân tử chuyển động hỗn loạn không ngừng. Nhiệt độ của vật càng cao thì tốc độ chuyển động nhiệt của các phân tử càng lớn." },
+                            { label: "Lực tương tác phân tử", detail: "Giữa các phân tử có cả lực hút và lực đẩy. Khi khoảng cách rất nhỏ thì lực đẩy trội hơn; khi khoảng cách lớn hơn thì lực hút trội hơn." }
+                        ]
+                    },
+                    {
+                        title: "Đặc điểm 3 thể của chất",
+                        icon: "fa-cubes",
+                        items: [
+                            { label: "Thể rắn", detail: "Mật độ phân tử lớn, lực liên kết mạnh, dao động quanh VTCB cố định → Có thể tích và hình dạng riêng." },
+                            { label: "Thể lỏng", detail: "Mật độ trung bình, lực liên kết yếu hơn rắn, phân tử trượt lên nhau → Có thể tích riêng, không có hình dạng riêng." },
+                            { label: "Thể khí", detail: "Khoảng cách phân tử rất lớn, lực liên kết rất yếu, chuyển động hỗn loạn mọi phía → Không có thể tích và hình dạng riêng." }
+                        ]
+                    },
+                    {
+                        title: "Sự nóng chảy & Đông đặc",
+                        icon: "fa-icicles",
+                        items: [
+                            { label: "Chất rắn kết tinh vs Vô định hình", detail: "Chất rắn kết tinh (nước đá, kim loại) có nhiệt độ nóng chảy xác định. Chất rắn vô định hình (thủy tinh, nhựa đường) không có nhiệt độ nóng chảy xác định." },
+                            { label: "Đặc điểm nhiệt độ", detail: "Trong suốt thời gian nóng chảy (hoặc đông đặc), nhiệt độ của vật rắn kết tinh không thay đổi." }
+                        ]
+                    },
+                    {
+                        title: "Sự hóa hơi & Ngưng tụ",
+                        icon: "fa-cloud-arrow-up",
+                        items: [
+                            { label: "Sự bay hơi", detail: "Xảy ra ở mặt thoáng chất lỏng, ở mọi nhiệt độ. Tốc độ bay hơi tăng khi: nhiệt độ cao, diện tích mặt thoáng lớn, có gió, độ ẩm không khí thấp." },
+                            { label: "Sự sôi", detail: "Xảy ra đồng thời cả trong lòng (tạo bọt khí) và trên mặt thoáng chất lỏng ở nhiệt độ sôi xác định (phụ thuộc áp suất chất khí trên mặt thoáng)." }
+                        ]
+                    }
+                ]
+            },
+            2: {
+                center: "BÀI 2: NỘI NĂNG & ĐỊNH LUẬT I NĐLH",
+                color: "orange",
+                branches: [
+                    {
+                        title: "Khái niệm Nội năng (U)",
+                        icon: "fa-bolt",
+                        items: [
+                            { label: "Định nghĩa", detail: "Nội năng của một vật là tổng động năng (chuyển động nhiệt) và thế năng tương tác của các phân tử cấu tạo nên vật." },
+                            { label: "Sự phụ thuộc", detail: "Nội năng phụ thuộc vào nhiệt độ T (quyết định động năng phân tử) và thể tích V (quyết định khoảng cách và thế năng tương tác)." },
+                            { label: "Trường hợp khí lí tưởng", detail: "Với khí lí tưởng, bỏ qua tương tác giữa các phân tử nên thế năng bằng 0 → Nội năng chỉ phụ thuộc vào nhiệt độ T." }
+                        ]
+                    },
+                    {
+                        title: "Cách làm biến đổi nội năng",
+                        icon: "fa-hands-holding",
+                        items: [
+                            { label: "Thực hiện công", detail: "Có sự chuyển hóa từ cơ năng (hoặc dạng năng lượng khác) sang nội năng. Ví dụ: cọ xát miếng kim loại, nén khí trong xilanh." },
+                            { label: "Truyền nhiệt", detail: "Không có sự chuyển hóa năng lượng mà chỉ truyền trực tiếp nội năng từ vật nóng sang vật lạnh qua dẫn nhiệt, đối lưu hoặc bức xạ nhiệt." }
+                        ]
+                    },
+                    {
+                        title: "Định luật I Nhiệt động lực học",
+                        icon: "fa-scale-unbalanced",
+                        items: [
+                            { label: "Biểu thức: ΔU = A + Q", detail: "Độ biến thiên nội năng của hệ bằng tổng công và nhiệt lượng mà hệ nhận được." },
+                            { label: "Quy ước dấu của Q", detail: "Q > 0: hệ nhận nhiệt lượng; Q < 0: hệ truyền nhiệt lượng cho vật khác." },
+                            { label: "Quy ước dấu của A", detail: "A > 0: hệ nhận công (bị nén); A < 0: hệ thực hiện công (giãn nở đẩy pit-tông)." }
+                        ]
+                    }
+                ]
+            },
+            3: {
+                center: "BÀI 3: NHIỆT ĐỘ & THANG NHIỆT ĐỘ",
+                color: "indigo",
+                branches: [
+                    {
+                        title: "Cân bằng nhiệt & Nhiệt độ",
+                        icon: "fa-temperature-half",
+                        items: [
+                            { label: "Chiều truyền nhiệt tự phát", detail: "Nhiệt năng luôn tự truyền từ vật có nhiệt độ cao hơn sang vật có nhiệt độ thấp hơn." },
+                            { label: "Trạng thái cân bằng nhiệt", detail: "Khi hai vật tiếp xúc đạt trạng thái cân bằng nhiệt thì nhiệt độ của chúng bằng nhau và quá trình truyền nhiệt dừng lại." }
+                        ]
+                    },
+                    {
+                        title: "Thang nhiệt độ Celsius (°C)",
+                        icon: "fa-temperature-low",
+                        items: [
+                            { label: "Hai điểm mốc chuẩn", detail: "0°C là nhiệt độ đóng băng của nước tinh khiết; 100°C là nhiệt độ sôi của nước tinh khiết ở áp suất tiêu chuẩn 1 atm." },
+                            { label: "Độ chia", detail: "Khoảng cách giữa hai mốc được chia thành 100 phần bằng nhau, mỗi phần ứng với 1°C." }
+                        ]
+                    },
+                    {
+                        title: "Thang nhiệt độ Kelvin (K)",
+                        icon: "fa-atom",
+                        items: [
+                            { label: "Độ không tuyệt đối (0 K)", detail: "0 K (-273,15°C) là nhiệt độ thấp nhất có thể đạt được, tại đó động năng chuyển động nhiệt của các phân tử bằng không." },
+                            { label: "Công thức quy đổi", detail: "T(K) = t(°C) + 273 (chính xác là + 273,15). Độ biến thiên nhiệt độ ΔT(K) = Δt(°C)." }
+                        ]
+                    },
+                    {
+                        title: "Nhiệt kế & Nguyên lý đo",
+                        icon: "fa-stethoscope",
+                        items: [
+                            { label: "Cơ sở vật lý", detail: "Dựa trên sự thay đổi một tính chất vật lý phụ thuộc đều đặn vào nhiệt độ (thể tích chất lỏng, điện trở kim loại, bức xạ hồng ngoại...)." }
+                        ]
+                    }
+                ]
+            },
+            4: {
+                center: "BÀI 4: CÁC ĐẠI LƯỢNG NHIỆT ĐẶC TRƯNG",
+                color: "emerald",
+                branches: [
+                    {
+                        title: "Nhiệt dung riêng (c)",
+                        icon: "fa-fire-burner",
+                        items: [
+                            { label: "Định nghĩa & Đơn vị", detail: "Là nhiệt lượng cần truyền cho 1 kg chất đó để nhiệt độ tăng thêm 1 K (hoặc 1°C). Đơn vị: J/kg.K." },
+                            { label: "Công thức: Q = m.c.ΔT", detail: "Nước có nhiệt dung riêng rất lớn (c ≈ 4200 J/kg.K) nên thường dùng làm chất tải nhiệt và điều hòa khí hậu." }
+                        ]
+                    },
+                    {
+                        title: "Nhiệt nóng chảy riêng (λ)",
+                        icon: "fa-snowflake",
+                        items: [
+                            { label: "Định nghĩa & Đơn vị", detail: "Là nhiệt lượng cần truyền cho 1 kg chất rắn để làm nóng chảy hoàn toàn ở nhiệt độ nóng chảy. Đơn vị: J/kg." },
+                            { label: "Công thức: Q = λ.m", detail: "Nhiệt lượng này dùng để phá vỡ liên kết mạng tinh thể, không làm tăng động năng phân tử nên nhiệt độ không đổi." }
+                        ]
+                    },
+                    {
+                        title: "Nhiệt hóa hơi riêng (L)",
+                        icon: "fa-smog",
+                        items: [
+                            { label: "Định nghĩa & Đơn vị", detail: "Là nhiệt lượng cần để làm hóa hơi hoàn toàn 1 kg chất lỏng ở nhiệt độ xác định. Đơn vị: J/kg." },
+                            { label: "Công thức: Q = L.m", detail: "Giá trị của L phụ thuộc vào bản chất chất lỏng và nhiệt độ (nhiệt độ càng cao thì L càng giảm)." }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        function renderMindmap(lessonNum) {
+            // Update active tab button
+            document.querySelectorAll('.mm-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-600', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            const activeBtn = document.getElementById('mm-btn-' + lessonNum);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-sky-600', 'text-white', 'shadow-sm');
+                activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+            }
+
+            const data = mindmapData[lessonNum];
+            const container = document.getElementById('mindmap-container');
+
+            let branchesHTML = data.branches.map((branch, bIdx) => {
+                const itemsHTML = branch.items.map((item, iIdx) => `
+                    <div onclick="showMindmapDetail('${item.label.replace(/'/g, "\\'")}', '${item.detail.replace(/'/g, "\\'")}')"
+                         class="mindmap-node bg-white hover:bg-sky-50 border border-slate-200 hover:border-sky-400 rounded-xl p-2.5 text-xs font-medium text-slate-700 flex items-center justify-between group">
+                        <span>${item.label}</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 group-hover:text-sky-600 transition-transform group-hover:translate-x-0.5"></i>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="bg-white/90 rounded-2xl p-4 border-2 border-slate-200 shadow-sm flex flex-col space-y-2.5">
+                        <div class="flex items-center space-x-2 pb-2 border-b border-slate-100">
+                            <div class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center text-xs">
+                                <i class="fa-solid ${branch.icon}"></i>
+                            </div>
+                            <h4 class="font-bold text-sm text-slate-900">${branch.title}</h4>
+                        </div>
+                        <div class="space-y-2">
+                            ${itemsHTML}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="flex flex-col items-center">
+                    <!-- Central Node -->
+                    <div class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-sky-700 to-orange-600 text-white font-extrabold text-sm sm:text-base shadow-lg text-center max-w-md border-2 border-white">
+                        ${data.center}
+                    </div>
+                    <!-- Vertical Connector -->
+                    <div class="w-0.5 h-6 bg-slate-300"></div>
+                    <!-- Horizontal Bar -->
+                    <div class="w-3/4 h-0.5 bg-slate-300 hidden md:block"></div>
+                    <!-- Branches Grid -->
+                    <div class="w-full grid grid-cols-1 md:grid-cols-${data.branches.length > 3 ? '2 lg:grid-cols-4' : '3'} gap-4 mt-2 md:mt-4">
+                        ${branchesHTML}
+                    </div>
+                </div>
+            `;
+
+            showMindmapDetail(data.center, "Đã tải sơ đồ tư duy " + data.center + ". Hãy nhấp vào từng ô nhánh màu trắng để xem nội dung chi tiết!");
+        }
+
+        function showMindmapDetail(title, text) {
+            document.getElementById('mm-detail-title').textContent = title;
+            document.getElementById('mm-detail-text').textContent = text;
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. INTERACTIVE QUIZ SYSTEM
+        // ---------------------------------------------------------------------
+        const quizQuestions = [
+            {
+                q: "Câu 1: Theo mô hình động học phân tử, đặc điểm nào sau đây là của chất ở thể khí?",
+                options: [
+                    "Các phân tử sắp xếp có trật tự tạo thành mạng tinh thể.",
+                    "Các phân tử dao động xung quanh vị trí cân bằng cố định.",
+                    "Khoảng cách giữa các phân tử rất lớn, lực tương tác rất yếu.",
+                    "Có thể tích riêng xác định nhưng không có hình dạng riêng."
+                ],
+                correct: 2,
+                explanation: "Ở thể khí, khoảng cách giữa các phân tử rất lớn so với kích thước của chúng nên lực tương tác phân tử rất yếu; các phân tử chuyển động hỗn loạn không ngừng."
+            },
+            {
+                q: "Câu 2: Trong suốt thời gian nước đá đang nóng chảy ở 0°C (áp suất chuẩn), nhiệt độ của khối nước đá sẽ:",
+                options: [
+                    "Tăng dần đều theo thời gian đun.",
+                    "Giảm dần xuống dưới 0°C.",
+                    "Không thay đổi dù vẫn tiếp tục nhận nhiệt lượng.",
+                    "Tăng đột ngột lên 100°C."
+                ],
+                correct: 2,
+                explanation: "Chất rắn kết tinh (như nước đá) có nhiệt độ nóng chảy xác định. Trong suốt quá trình nóng chảy, nhiệt lượng nhận vào dùng để phá vỡ liên kết tinh thể nên nhiệt độ không đổi."
+            },
+            {
+                q: "Câu 3: Nhiệt độ cơ thể người bình thường là 37°C. Trong thang nhiệt độ Kelvin, nhiệt độ này tương ứng với:",
+                options: [
+                    "236 K",
+                    "310 K",
+                    "300 K",
+                    "273 K"
+                ],
+                correct: 1,
+                explanation: "Áp dụng công thức T(K) = t(°C) + 273 = 37 + 273 = 310 K."
+            },
+            {
+                q: "Câu 4: Một khối khí nhận nhiệt lượng 200 J và thực hiện công 80 J lên môi trường xung quanh. Độ biến thiên nội năng của khối khí là:",
+                options: [
+                    "ΔU = +280 J",
+                    "ΔU = -280 J",
+                    "ΔU = +120 J",
+                    "ΔU = -120 J"
+                ],
+                correct: 2,
+                explanation: "Hệ nhận nhiệt nên Q = +200 J; hệ thực hiện công nên A = -80 J. Theo định luật I NĐLH: ΔU = A + Q = -80 + 200 = +120 J."
+            },
+            {
+                q: "Câu 5: Đại lượng đặc trưng cho nhiệt lượng cần cung cấp để làm cho 1 kg chất lỏng hóa hơi hoàn toàn ở nhiệt độ sôi là:",
+                options: [
+                    "Nhiệt dung riêng (c)",
+                    "Nhiệt nóng chảy riêng (λ)",
+                    "Nhiệt hóa hơi riêng (L)",
+                    "Nội năng riêng (u)"
+                ],
+                correct: 2,
+                explanation: "Nhiệt hóa hơi riêng L (đơn vị J/kg) là nhiệt lượng cần truyền cho 1 kg chất lỏng để làm nó hóa hơi hoàn toàn ở nhiệt độ xác định (Q = L.m)."
+            },
+            {
+                q: "Câu 6: Tại độ không tuyệt đối (0 K), chuyển động nhiệt của các phân tử có đặc điểm gì?",
+                options: [
+                    "Đạt tốc độ lớn nhất.",
+                    "Động năng chuyển động nhiệt của các phân tử bằng không.",
+                    "Các phân tử chuyển sang thể plasma.",
+                    "Lực đẩy giữa các phân tử đạt cực đại."
+                ],
+                correct: 1,
+                explanation: "0 K (-273,15°C) là nhiệt độ thấp nhất trong tự nhiên, tại đó động năng chuyển động nhiệt của các phân tử bằng không."
+            }
+        ];
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizQuestions.map((item, qIdx) => {
+                const optionsHTML = item.options.map((opt, oIdx) => `
+                    <label id="q-${qIdx}-opt-${oIdx}" class="flex items-center p-3 rounded-xl border border-slate-200 hover:bg-sky-50/60 cursor-pointer transition-all">
+                        <input type="radio" name="question-${qIdx}" value="${oIdx}" class="w-4 h-4 text-sky-600 focus:ring-sky-500">
+                        <span class="ml-3 text-sm text-slate-700">${String.fromCharCode(65 + oIdx)}. ${opt}</span>
+                    </label>
+                `).join('');
+
+                return `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 border border-slate-200 space-y-3">
+                        <p class="font-bold text-slate-900 text-sm sm:text-base">${item.q}</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                            ${optionsHTML}
+                        </div>
+                        <div id="exp-${qIdx}" class="hidden mt-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950">
+                            <strong>Giải thích:</strong> ${item.explanation}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function gradeQuiz() {
+            let score = 0;
+            quizQuestions.forEach((item, qIdx) => {
+                const selected = document.querySelector(`input[name="question-${qIdx}"]:checked`);
+                const expBox = document.getElementById(`exp-${qIdx}`);
+                expBox.classList.remove('hidden');
+
+                // Reset option styles
+                item.options.forEach((_, oIdx) => {
+                    const label = document.getElementById(`q-${qIdx}-opt-${oIdx}`);
+                    label.classList.remove('bg-emerald-50', 'border-emerald-500', 'bg-rose-50', 'border-rose-500');
+                });
+
+                // Highlight correct answer
+                const correctLabel = document.getElementById(`q-${qIdx}-opt-${item.correct}`);
+                correctLabel.classList.add('bg-emerald-50', 'border-emerald-500');
+
+                if (selected) {
+                    const userAns = parseInt(selected.value);
+                    if (userAns === item.correct) {
+                        score++;
+                    } else {
+                        const wrongLabel = document.getElementById(`q-${qIdx}-opt-${userAns}`);
+                        wrongLabel.classList.add('bg-rose-50', 'border-rose-500');
+                    }
+                }
+            });
+
+            document.getElementById('quiz-score').textContent = `${score} / ${quizQuestions.length}`;
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-score').textContent = `-- / ${quizQuestions.length}`;
+            renderQuiz();
+        }
+
+        function toggleSolution(solId) {
+            const el = document.getElementById(solId);
+            el.classList.toggle('hidden');
+            if (!el.classList.contains('hidden') && window.renderMathInElement) {
+                renderMathInElement(el);
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. INITIALIZATION ON WINDOW LOAD
+        // ---------------------------------------------------------------------
+        window.onload = function() {
+            resizeCanvas();
+            updateSimulationUI(-20);
+            animateParticles();
+            renderMindmap(1);
+            renderQuiz();
+
+            window.addEventListener('resize', () => {
+                if (!document.getElementById('section-concepts').classList.contains('hidden')) {
+                    resizeCanvas();
+                }
+            });
+        };
+    </script>
+</body>
+</html>
